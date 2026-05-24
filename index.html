@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYNII RECURRING — Strategic Product Deck | Kunj Harjai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Mono:ital,wght@0,400;0,500;0,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mg: #9B1750;
+  --mg-dk: #6B0F38;
+  --mg-lt: #C91F6A;
+  --bk: #000000;
+  --wh: #FFFFFF;
+  --gr: #F2F2F0;
+  --bd: 3px solid var(--bk);
+  --sh: 5px 5px 0 var(--bk);
+  --sh-mg: 5px 5px 0 var(--mg);
+  --f-d: 'Bebas Neue', 'Impact', sans-serif;
+  --f-b: 'Courier Prime', 'Courier New', monospace;
+  --f-m: 'DM Mono', 'Courier New', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: var(--f-b); background: var(--bk); color: var(--bk); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+
+/* ─── SCROLL PROGRESS ─── */
+#progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--mg); z-index: 999; transition: width .2s; width: 0%; }
+
+/* ─── SIDE NAV ─── */
+.snav {
+  position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+  z-index: 900; display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
+.snd {
+  width: 10px; height: 10px; border: 2px solid rgba(255,255,255,0.4); background: transparent;
+  cursor: pointer; transition: all .15s; display: block;
+}
+.snd.on { background: var(--mg); border-color: var(--mg); }
+.snd:hover { border-color: var(--wh); }
+.snav-label {
+  font-family: var(--f-m); font-size: 8px; text-transform: uppercase; letter-spacing: .12em;
+  color: rgba(255,255,255,0.25); writing-mode: vertical-rl; transform: rotate(180deg);
+  margin-top: 8px;
+}
+
+/* ─── SLIDE BASE ─── */
+.slide { min-height: 100vh; width: 100%; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+/* ═══════════════════════════════════════
+   SLIDE 1 — HERO
+═══════════════════════════════════════ */
+#s1 { background: var(--bk); color: var(--wh); }
+.s1-wrap {
+  display: grid; grid-template-rows: 64px 1fr 80px;
+  min-height: 100vh; padding: 0 72px;
+}
+.s1-top {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1.5px solid rgba(255,255,255,0.1);
+}
+.s1-logo { font-family: var(--f-d); font-size: 20px; color: var(--mg); letter-spacing: .1em; }
+.s1-meta { display: flex; gap: 24px; align-items: center; }
+.s1-tag {
+  font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing: .12em;
+  color: rgba(255,255,255,.35); padding: 4px 10px; border: 1px solid rgba(255,255,255,.12);
+}
+
+.s1-body {
+  display: grid; grid-template-columns: 1fr 400px;
+  gap: 56px; align-items: center; padding: 0;
+}
+.s1-left {}
+.s1-kicker {
+  font-family: var(--f-m); font-size: 11px; text-transform: uppercase; letter-spacing: .15em;
+  color: var(--mg); margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+}
+.s1-kicker::before { content:''; width: 28px; height: 2px; background: var(--mg); display: block; }
+.s1-h1 {
+  font-family: var(--f-d); font-size: clamp(56px, 7.5vw, 100px); line-height: .88;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.s1-h1 em { color: var(--mg); font-style: normal; }
+.s1-h2 {
+  font-family: var(--f-d); font-size: clamp(28px, 3.5vw, 46px); line-height: .95;
+  color: rgba(255,255,255,.45); text-transform: uppercase; margin-bottom: 24px;
+}
+.s1-sub {
+  font-family: var(--f-b); font-size: 14.5px; line-height: 1.65;
+  color: rgba(255,255,255,.6); max-width: 480px;
+  border-left: 3px solid var(--mg); padding-left: 16px;
+}
+.s1-pills {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;
+}
+.s1-pill {
+  font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing: .1em;
+  padding: 8px 14px; border: 2px solid var(--mg); color: var(--mg); background: rgba(155,23,80,.1);
+}
+.s1-pill strong { color: var(--wh); }
+
+.s1-right { display: flex; flex-direction: column; gap: 16px; }
+.s1-cal {
+  border: 2px solid rgba(255,255,255,.15); background: rgba(155,23,80,.08); padding: 18px;
+}
+.cal-hdr {
+  font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing: .14em;
+  color: rgba(255,255,255,.4); text-align: center; margin-bottom: 12px; padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.cal-days { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin-bottom: 6px; }
+.cal-dl { text-align: center; font-family: var(--f-m); font-size: 8px; color: rgba(255,255,255,.25); text-transform: uppercase; }
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 5px; }
+.cc {
+  aspect-ratio: 1; border: 1.5px solid rgba(255,255,255,.1); display: flex; align-items: center;
+  justify-content: center; font-family: var(--f-m); font-size: 10px; color: rgba(255,255,255,.3);
+}
+.cc.bk { background: var(--mg); border-color: var(--mg); color: var(--wh); font-weight: 700; }
+.cc.td { border-color: rgba(255,255,255,.6); color: rgba(255,255,255,.8); }
+.cc.em { background: rgba(255,255,255,.04); }
+
+.s1-stats { display: grid; grid-template-columns: repeat(3,1fr); border: 2px solid rgba(255,255,255,.15); }
+.s1-stat { padding: 16px 14px; text-align: center; border-right: 1px solid rgba(255,255,255,.1); }
+.s1-stat:last-child { border-right: none; }
+.s1-sv { font-family: var(--f-d); font-size: 30px; color: var(--mg); display: block; line-height: 1; }
+.s1-sl { font-family: var(--f-m); font-size: 8px; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.3); display: block; margin-top: 4px; }
+
+.s1-bot {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1.5px solid rgba(255,255,255,.1); padding: 20px 0;
+}
+.s1-bot-txt { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.2); }
+.s1-scroll { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.3); display: flex; align-items: center; gap: 8px; }
+.s1-arr { animation: bob .9s ease-in-out infinite; display: inline-block; }
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+
+/* ═══════════════════════════════════════
+   SLIDE 2 — PROBLEM + INSIGHTS
+═══════════════════════════════════════ */
+#s2 { background: var(--wh); color: var(--bk); }
+.s2-wrap {
+  display: grid; grid-template-rows: 64px 1fr 56px;
+  min-height: 100vh; padding: 0 72px;
+}
+.tbar {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 3px solid var(--bk);
+}
+.tbar-logo { font-family: var(--f-d); font-size: 18px; color: var(--mg); letter-spacing: .1em; }
+.tbar-meta { display: flex; align-items: center; gap: 16px; }
+.slide-num { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: rgba(0,0,0,.3); }
+.slide-name { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: rgba(0,0,0,.4); }
+
+.s2-body {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; align-items: start; padding: 32px 0;
+}
+.s2-left { display: flex; flex-direction: column; }
+.s-kicker { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: var(--mg); margin-bottom: 10px; }
+.s-h1 { font-family: var(--f-d); font-size: clamp(34px, 4.2vw, 56px); line-height: .9; text-transform: uppercase; margin-bottom: 24px; }
+.s-h1 em { color: var(--mg); font-style: normal; }
+
+.icards { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.icard {
+  border: var(--bd); box-shadow: var(--sh); padding: 16px 18px;
+  position: relative; overflow: hidden; background: var(--wh);
+}
+.icard::before { content:''; position: absolute; top:0;left:0;width:4px;height:100%; background: var(--mg); }
+.ic-lbl { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing: .14em; color: var(--mg); margin-bottom: 5px; }
+.ic-stat { font-family: var(--f-d); font-size: 26px; color: var(--bk); line-height: 1; margin-bottom: 4px; }
+.ic-sw { font-family: var(--f-b); font-size: 13px; color: rgba(0,0,0,.6); line-height: 1.5; }
+
+.s2-right {}
+.fchart-wrap { border: var(--bd); box-shadow: var(--sh); padding: 22px 22px 18px; background: var(--gr); }
+.fct { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.fct::after { content:''; flex:1; height:1px; background: rgba(0,0,0,.2); }
+
+.funnel { display: flex; flex-direction: column; gap: 0; }
+.frow { display: grid; grid-template-columns: 120px 1fr 44px; align-items: center; gap: 10px; padding: 5px 0; }
+.fl { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; color: var(--bk); }
+.fb-track { height: 26px; background: rgba(0,0,0,.08); border: 2px solid var(--bk); position: relative; overflow: hidden; }
+.fb-fill { height: 100%; background: var(--mg); position: absolute; left:0;top:0; }
+.fp { font-family: var(--f-d); font-size: 17px; color: var(--mg); text-align: right; }
+
+.fdrop { display: grid; grid-template-columns: 120px 1fr 44px; gap: 10px; padding: 2px 0; align-items: center; }
+.fdrop-label {
+  font-family: var(--f-m); font-size: 8px; color: #C00; text-transform: uppercase; letter-spacing: .08em;
+  grid-column: 2; display: flex; align-items: center; gap: 4px; padding-left: 4px;
+}
+.fdrop-label::before { content:'▼'; font-size: 8px; }
+.fdrop-delta { font-family: var(--f-m); font-size: 9px; color: #C00; text-align: right; grid-column:3; }
+
+.fchart-foot { font-family: var(--f-m); font-size: 8px; color: rgba(0,0,0,.35); margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.1); line-height: 1.6; }
+
+.s2-bot { display: flex; align-items: center; justify-content: space-between; border-top: var(--bd); padding: 14px 0; }
+.bot-note { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: rgba(0,0,0,.3); }
+
+/* ═══════════════════════════════════════
+   SLIDE 3 — GAP + OPPORTUNITY
+═══════════════════════════════════════ */
+#s3 { background: var(--mg); color: var(--wh); }
+.s3-wrap {
+  display: grid; grid-template-rows: 64px 1fr 80px;
+  min-height: 100vh; padding: 0 72px;
+}
+.s3-top {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 2px solid rgba(255,255,255,.25);
+}
+.s3-logo { font-family: var(--f-d); font-size: 18px; color: var(--wh); letter-spacing:.1em; }
+.s3-meta { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing:.12em; color: rgba(255,255,255,.4); }
+
+.s3-body { display: flex; flex-direction: column; gap: 24px; padding: 28px 0 0; }
+.s3-hed { }
+.s3-kk { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing:.15em; color: rgba(255,255,255,.55); margin-bottom: 8px; }
+.s3-h1 { font-family: var(--f-d); font-size: clamp(38px,4.8vw,62px); line-height:.9; }
+
+.s3-cols { display: grid; grid-template-columns: 1fr 12px 1fr; flex: 1; }
+.s3-col { border: 2px solid rgba(255,255,255,.25); padding: 20px 22px; display: flex; flex-direction: column; }
+.s3-col.lft { background: rgba(255,255,255,.07); }
+.s3-col.rgt { background: rgba(0,0,0,.2); }
+.s3-ch {
+  font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing:.12em;
+  margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1.5px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.75); display: flex; align-items: center; gap: 8px;
+}
+.s3-ch-dot { width: 8px; height: 8px; background: var(--wh); flex-shrink: 0; }
+.s3-ch-dot.red { background: #ff6b6b; }
+
+.s3-chasm { background: var(--bk); display: flex; align-items: center; justify-content: center; }
+.s3-chasm-lbl {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--f-m); font-size: 8px; text-transform: uppercase; letter-spacing:.15em;
+  color: rgba(255,255,255,.3);
+}
+
+.ck-list, .xk-list { list-style: none; display: flex; flex-direction: column; gap: 10px; flex:1; }
+.ck-item, .xk-item { display: flex; align-items: flex-start; gap: 10px; font-family: var(--f-b); font-size: 13.5px; color: rgba(255,255,255,.88); line-height: 1.45; }
+.ck-mk { flex-shrink:0; width:18px;height:18px; background: rgba(255,255,255,.9); color: var(--mg); display:flex;align-items:center;justify-content:center; font-family:var(--f-m);font-size:10px;font-weight:700; margin-top:1px; }
+.xk-mk { flex-shrink:0; width:18px;height:18px; background:rgba(0,0,0,.4); color:#ff8080; display:flex;align-items:center;justify-content:center; font-family:var(--f-m);font-size:10px;font-weight:700; margin-top:1px; }
+
+.s3-opp { background: var(--bk); border: 2px solid var(--wh); padding: 18px 22px; display: flex; align-items: flex-start; gap: 16px; }
+.opp-icon { font-size: 26px; flex-shrink:0; margin-top:-2px; }
+.opp-inner {}
+.opp-lbl { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.14em; color: var(--mg); margin-bottom: 6px; }
+.opp-txt { font-family: var(--f-b); font-size: 13.5px; color: rgba(255,255,255,.82); line-height: 1.6; }
+
+.s3-bot { border-top: 2px solid rgba(255,255,255,.2); padding: 20px 0; display: flex; align-items: center; justify-content: space-between; }
+.s3-bot-txt { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.1em; color: rgba(255,255,255,.25); }
+
+/* ═══════════════════════════════════════
+   SLIDE 4 — FEATURE RECOMMENDATION
+═══════════════════════════════════════ */
+#s4 { background: var(--wh); color: var(--bk); }
+.s4-wrap { display: grid; grid-template-rows: 64px 1fr 56px; min-height: 100vh; padding: 0 72px; }
+.s4-body { display: flex; flex-direction: column; gap: 20px; padding: 24px 0 0; }
+
+.s4-badge {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--bk); color: var(--wh); padding: 10px 20px;
+  font-family: var(--f-d); font-size: 16px; letter-spacing: .06em;
+  border: var(--bd); box-shadow: var(--sh-mg); align-self: flex-start;
+}
+.s4-badge em { color: var(--mg); font-style: normal; }
+
+.s4-moments { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.mc { border: var(--bd); box-shadow: var(--sh); overflow: hidden; }
+.mc-hdr { padding: 12px 16px; background: var(--bk); color: var(--wh); }
+.mc-hdr-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
+.mc-num { font-family: var(--f-d); font-size: 36px; color: var(--mg); line-height: 1; }
+.mc-tag { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.45); text-align: right; line-height: 1.4; }
+.mc-title { font-family: var(--f-d); font-size: 20px; color: var(--wh); line-height: 1; }
+.mc-body { padding: 14px 16px; background: var(--gr); display: flex; flex-direction: column; gap: 10px; }
+.mc-desc { font-family: var(--f-b); font-size: 12.5px; color: rgba(0,0,0,.68); line-height: 1.55; }
+.mc-metric { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing: .08em; color: var(--mg); padding: 5px 8px; border: 1.5px solid var(--mg); background: rgba(155,23,80,.05); display: inline-block; }
+
+.s4-flow { border: var(--bd); background: var(--bk); padding: 18px 22px; flex: 1; }
+.ft { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing: .14em; color: rgba(255,255,255,.3); margin-bottom: 14px; }
+.flow { display: flex; flex-direction: column; gap: 8px; }
+.flow-r1, .flow-r2 { display: flex; align-items: stretch; }
+.fn {
+  flex: 1; padding: 10px 12px; border: 2px solid rgba(255,255,255,.2);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.fn.a { background: var(--mg); border-color: var(--mg); }
+.fn.s { background: rgba(0,220,150,.12); border-color: #00DC96; }
+.fn.x { border-color: rgba(255,255,255,.1); border-style: dashed; }
+.fn-lbl { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing: .06em; line-height: 1.4; }
+.fn.a .fn-lbl { color: var(--wh); }
+.fn.s .fn-lbl { color: #00DC96; }
+.fn.x .fn-lbl { color: rgba(255,255,255,.28); }
+.fn:not(.a):not(.s):not(.x) .fn-lbl { color: rgba(255,255,255,.6); }
+.fa { width: 22px; flex-shrink:0; display:flex;align-items:center;justify-content:center; font-family:var(--f-m);font-size:13px;color:rgba(255,255,255,.35); }
+.fa.mg { color: var(--mg); }
+.fa.gr { color: #00DC96; }
+.flow-r2 { padding-left: calc(4 * (1fr)); }
+
+.flow-branch-area { display: flex; align-items: flex-start; gap: 0; }
+.branch-connector { width: 22px; flex-shrink:0; display: flex; flex-direction: column; align-items: center; padding-top: 0; }
+.branch-line-v { width: 2px; background: rgba(255,255,255,.2); flex: 1; margin: 0 auto; }
+.branch-arrow-r { font-family: var(--f-m); font-size: 13px; color: rgba(255,255,255,.35); }
+
+.s4-bot { border-top: var(--bd); padding: 14px 0; display:flex;align-items:center;justify-content:space-between; }
+.s4-bot-note { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.1em; color:rgba(0,0,0,.3); }
+
+/* ═══════════════════════════════════════
+   SLIDE 5 — IMPACT
+═══════════════════════════════════════ */
+#s5 { background: var(--bk); color: var(--wh); }
+.s5-wrap { display: grid; grid-template-rows: 64px 1fr 56px; min-height: 100vh; padding: 0 72px; }
+.s5-top { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid rgba(255,255,255,.12); }
+.s5-logo { font-family: var(--f-d); font-size: 18px; color: var(--mg); letter-spacing:.1em; }
+.s5-meta { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing:.12em; color: rgba(255,255,255,.3); }
+
+.s5-body { display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: start; padding: 28px 0 0; }
+.s5-left { display: flex; flex-direction: column; gap: 16px; }
+.s5-kk { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing:.15em; color: var(--mg); }
+.s5-h1 { font-family: var(--f-d); font-size: clamp(34px,4vw,50px); line-height:.9; color: var(--wh); }
+
+.pcards { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.pcard { border: 2px solid rgba(255,255,255,.15); padding: 14px 14px; display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.03); }
+.pcard:hover { border-color: var(--mg); background: rgba(155,23,80,.1); }
+.pc-num { font-family: var(--f-d); font-size: 34px; color: var(--mg); line-height: 1; flex-shrink:0; width: 32px; }
+.pc-body {}
+.pc-name { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.1em; color: var(--mg); margin-bottom: 4px; }
+.pc-txt { font-family: var(--f-b); font-size: 12.5px; color: rgba(255,255,255,.7); line-height: 1.5; }
+
+.s5-right { display: flex; flex-direction: column; gap: 20px; }
+.mtable { border: 2px solid rgba(255,255,255,.25); overflow: hidden; }
+.mth { display: grid; grid-template-columns: 2fr 1fr 1.2fr .85fr; background: var(--mg); }
+.mth-cell { padding: 9px 14px; font-family: var(--f-m); font-size: 9.5px; text-transform: uppercase; letter-spacing:.1em; color: var(--wh); border-right: 1px solid rgba(255,255,255,.2); }
+.mth-cell:last-child { border-right: none; }
+.mtr { display: grid; grid-template-columns: 2fr 1fr 1.2fr .85fr; border-bottom: 1px solid rgba(255,255,255,.08); }
+.mtr:last-child { border-bottom: none; }
+.mtr:nth-child(even) { background: rgba(255,255,255,.03); }
+.mtd { padding: 10px 14px; font-family: var(--f-b); font-size: 12.5px; color: rgba(255,255,255,.75); border-right: 1px solid rgba(255,255,255,.07); line-height: 1.4; }
+.mtd:last-child { border-right: none; }
+.mtd.mn { font-size: 11.5px; color: rgba(255,255,255,.55); }
+.mtd.dl { font-family: var(--f-d); font-size: 20px; color: #00FF87; }
+
+.matrix-box { border: 2px solid rgba(255,255,255,.18); padding: 16px 18px; }
+.mx-title { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.14em; color: rgba(255,255,255,.3); margin-bottom: 12px; }
+.mx-wrap { display: grid; grid-template-columns: 24px 1fr; gap: 6px; align-items: center; }
+.mx-y { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-m); font-size: 8px; text-transform: uppercase; letter-spacing:.1em; color: rgba(255,255,255,.3); text-align: center; }
+.mx-inner { }
+.mx-grid {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 90px 90px;
+  border: 2px solid rgba(255,255,255,.15); position: relative; overflow: visible;
+}
+.mx-q { border: 1px solid rgba(255,255,255,.08); position: relative; display:flex;align-items:center;justify-content:center; overflow:visible; }
+.mx-ql { font-family: var(--f-m); font-size: 8px; color: rgba(255,255,255,.18); text-transform: uppercase; text-align: center; padding: 6px; line-height: 1.4; }
+.mx-dot {
+  position: absolute; border-radius:50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.mx-dot.hero { width:14px;height:14px;background:var(--mg);border:2px solid var(--wh);z-index:2; }
+.mx-dot.sm { width:9px;height:9px;background:rgba(255,255,255,.25); }
+.mx-dl { position: absolute; font-family: var(--f-m); font-size: 8px; text-transform: uppercase; letter-spacing:.05em; white-space: nowrap; pointer-events:none; z-index:3; }
+.mx-dl.hero { color: var(--mg); }
+.mx-dl.sm { color: rgba(255,255,255,.3); }
+.mx-x { display: flex; justify-content: space-between; padding: 5px 0; font-family: var(--f-m); font-size: 8px; text-transform: uppercase; letter-spacing:.1em; color: rgba(255,255,255,.3); }
+.mx-xt { text-align: center; font-family: var(--f-m); font-size: 8px; text-transform: uppercase; letter-spacing:.1em; color: rgba(255,255,255,.25); margin-top: 2px; }
+
+.s5-bot { border-top: 2px solid rgba(255,255,255,.12); padding: 14px 0; display:flex;align-items:center;justify-content:space-between; }
+.s5-bot-note { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.1em; color: rgba(255,255,255,.2); }
+
+/* ═══════════════════════════════════════
+   SLIDE 6 — CTA
+═══════════════════════════════════════ */
+#s6 { background: var(--wh); color: var(--bk); position: relative; overflow: hidden; }
+.s6-bg {
+  position: absolute; bottom: -30px; right: -30px;
+  font-family: var(--f-d); font-size: 220px; color: rgba(155,23,80,.04);
+  line-height: 1; pointer-events: none; user-select: none; letter-spacing: -.02em;
+  z-index: 0;
+}
+.s6-wrap { display: grid; grid-template-rows: 64px 1fr 56px; min-height: 100vh; padding: 0 72px; position: relative; z-index: 1; }
+.s6-body { display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: start; padding: 28px 0 0; }
+.s6-left { display: flex; flex-direction: column; }
+.s6-kk { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing:.15em; color: var(--mg); margin-bottom: 10px; display:flex;align-items:center;gap:12px; }
+.s6-kk::before { content:''; width:24px;height:2px;background:var(--mg);display:block; }
+.s6-h1 { font-family: var(--f-d); font-size: clamp(38px,5vw,64px); line-height:.9; margin-bottom: 22px; }
+.s6-h1 em { color: var(--mg); font-style: normal; }
+.s6-body-txt {
+  font-family: var(--f-b); font-size: 14.5px; line-height: 1.72;
+  color: rgba(0,0,0,.72); border-left: 4px solid var(--mg);
+  padding-left: 18px; margin-bottom: 28px; max-width: 500px;
+}
+.s6-skills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.s6-sk {
+  font-family: var(--f-m); font-size: 9.5px; text-transform: uppercase; letter-spacing:.1em;
+  padding: 8px 14px; border: 2px solid var(--bk); box-shadow: 3px 3px 0 var(--bk);
+  cursor: default; transition: all .1s; background: var(--wh);
+}
+.s6-sk:hover { background: var(--mg); color: var(--wh); border-color: var(--mg); }
+
+.s6-applied {
+  border: var(--bd); box-shadow: var(--sh-mg); padding: 16px 18px;
+  background: var(--gr); display: flex; align-items: center; gap: 14px; max-width: 480px;
+}
+.applied-dot { width: 10px; height: 10px; border-radius: 50%; background: #00C070; flex-shrink: 0; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+.applied-txt { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing:.1em; color: rgba(0,0,0,.6); }
+.applied-txt strong { color: var(--bk); }
+
+.s6-right {}
+.ccard { border: var(--bd); box-shadow: var(--sh-mg); overflow: hidden; }
+.ccard-hdr {
+  background: var(--bk); padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ccard-hdr-lbl { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.12em; color: rgba(255,255,255,.4); }
+.ccard-status { display:flex;align-items:center;gap:6px; font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.1em; color: #00C070; }
+.st-dot { width:6px;height:6px;border-radius:50%;background:#00C070;animation:pulse 2s infinite; }
+.ccard-body { background: var(--gr); padding: 22px 18px; }
+.ccard-name { font-family: var(--f-d); font-size: 38px; color: var(--bk); line-height: 1; margin-bottom: 2px; }
+.ccard-role { font-family: var(--f-m); font-size: 10px; text-transform: uppercase; letter-spacing:.1em; color: var(--mg); margin-bottom: 16px; }
+.ccard-div { height: 2px; background: var(--bk); margin: 14px 0; }
+.cdet { display:flex;align-items:center;gap:10px;margin-bottom:9px; }
+.cdet-lbl { font-family: var(--f-m); font-size: 8.5px; text-transform: uppercase; letter-spacing:.1em; color: rgba(0,0,0,.35); width: 46px; flex-shrink:0; }
+.cdet-val { font-family: var(--f-b); font-size: 12.5px; color: var(--bk); }
+.ccard-footer { background: var(--mg); padding: 12px 18px; font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.1em; color: rgba(255,255,255,.75); text-align:center; }
+
+.s6-bot { border-top: var(--bd); padding: 14px 0; display:flex;align-items:center;justify-content:space-between; }
+.s6-bot-lft { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.1em; color:rgba(0,0,0,.25); }
+.s6-bot-rgt { display:flex;gap:18px; }
+.s6-bot-rgt a { font-family: var(--f-m); font-size: 9px; text-transform: uppercase; letter-spacing:.1em; color:rgba(0,0,0,.3); }
+.s6-bot-rgt a:hover { color: var(--mg); }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="snav" aria-label="Slide navigation">
+  <a class="snd on" href="#s1" title="Hero" data-s="1"></a>
+  <a class="snd" href="#s2" title="Problem" data-s="2"></a>
+  <a class="snd" href="#s3" title="Gap" data-s="3"></a>
+  <a class="snd" href="#s4" title="Feature" data-s="4"></a>
+  <a class="snd" href="#s5" title="Impact" data-s="5"></a>
+  <a class="snd" href="#s6" title="CTA" data-s="6"></a>
+  <span class="snav-label">01 / 06</span>
+</nav>
+
+<!-- ══════════════════════════════════
+     SLIDE 1 — HERO
+══════════════════════════════════ -->
+<section class="slide" id="s1">
+  <div class="s1-wrap">
+    <div class="s1-top">
+      <div class="s1-logo">NYNII</div>
+      <div class="s1-meta">
+        <span class="s1-tag">Product Internship Application</span>
+        <span class="s1-tag">May 2026</span>
+      </div>
+    </div>
+
+    <div class="s1-body">
+      <div class="s1-left">
+        <div class="s1-kicker">Strategic Product Deck</div>
+        <div class="s1-h1">UNLOCK<br>NYNII'S<br><em>RETENTION</em><br>LOOP</div>
+        <div class="s1-h2">Before Competitors Do</div>
+        <p class="s1-sub">The Subscription Suite launched May 2026 — but the conversion funnel is empty. This deck identifies the gap, proposes a fix, and projects the impact.</p>
+        <div class="s1-pills">
+          <span class="s1-pill"><strong>₹57B</strong> market</span>
+          <span class="s1-pill"><strong>&lt;1%</strong> online</span>
+          <span class="s1-pill"><strong>18–22%</strong> CAGR to 2030</span>
+        </div>
+      </div>
+
+      <div class="s1-right">
+        <div class="s1-cal">
+          <div class="cal-hdr">NYNII RECURRING — Weekly Schedule</div>
+          <div class="cal-days">
+            <div class="cal-dl">M</div><div class="cal-dl">T</div><div class="cal-dl">W</div>
+            <div class="cal-dl">T</div><div class="cal-dl">F</div><div class="cal-dl">S</div><div class="cal-dl">S</div>
+          </div>
+          <div class="cal-grid">
+            <div class="cc em">1</div><div class="cc em">2</div><div class="cc bk">3</div>
+            <div class="cc em">4</div><div class="cc em">5</div><div class="cc bk">6</div><div class="cc em">7</div>
+            <div class="cc bk">8</div><div class="cc em">9</div><div class="cc em">10</div>
+            <div class="cc bk">11</div><div class="cc em">12</div><div class="cc em">13</div><div class="cc bk">14</div>
+            <div class="cc td">15</div><div class="cc em">16</div><div class="cc bk">17</div>
+            <div class="cc em">18</div><div class="cc em">19</div><div class="cc bk">20</div><div class="cc em">21</div>
+            <div class="cc bk">22</div><div class="cc em">23</div><div class="cc em">24</div>
+            <div class="cc bk">25</div><div class="cc em">26</div><div class="cc em">27</div><div class="cc bk">28</div>
+          </div>
+        </div>
+
+        <div class="s1-stats">
+          <div class="s1-stat">
+            <span class="s1-sv">500+</span>
+            <span class="s1-sl">App Downloads</span>
+          </div>
+          <div class="s1-stat">
+            <span class="s1-sv">4.4★</span>
+            <span class="s1-sl">Play Store Rating</span>
+          </div>
+          <div class="s1-stat">
+            <span class="s1-sv">₹49</span>
+            <span class="s1-sl">Min. Booking Price</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s1-bot">
+      <span class="s1-bot-txt">Prepared by Kunj Harjai · BMS 4C · SSCBS Delhi</span>
+      <span class="s1-scroll">Scroll to explore <span class="s1-arr">↓</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SLIDE 2 — PROBLEM + INSIGHTS
+══════════════════════════════════ -->
+<section class="slide" id="s2">
+  <div class="s2-wrap">
+    <div class="tbar">
+      <div class="tbar-logo">NYNII</div>
+      <div class="tbar-meta">
+        <span class="slide-name">Problem &amp; Research</span>
+        <span class="slide-num">02 / 06</span>
+      </div>
+    </div>
+
+    <div class="s2-body">
+      <div class="s2-left">
+        <div class="s-kicker">What The Data Says</div>
+        <div class="s-h1">USERS BOOK<br>ONCE, THEN<br><em>VANISH</em></div>
+
+        <div class="icards">
+          <div class="icard">
+            <div class="ic-lbl">Market Signal</div>
+            <div class="ic-stat">₹57B Market · &lt;1% Online</div>
+            <div class="ic-sw">India home services at ₹5,100B valuation. Online penetration under 1%. First mover who converts offline habits wins the decade.</div>
+          </div>
+          <div class="icard">
+            <div class="ic-lbl">App Signal</div>
+            <div class="ic-stat">500+ Downloads · 7 Reviews</div>
+            <div class="ic-sw">Critically low social proof ratio. One negative review cites "fraud — no service, no one to contact." Trust gap kills booking #2 before it happens.</div>
+          </div>
+          <div class="icard">
+            <div class="ic-lbl">Competitive Signal</div>
+            <div class="ic-stat">Snabbit + Pronto Raised $90M+</div>
+            <div class="ic-sw">Both raised combined $90M+ in 12 months. Both in NYNII's Gurugram market. Speed and trust are being bought. NYNII must out-product them.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s2-right">
+        <div class="fchart-wrap">
+          <div class="fct">Where NYNII Loses Users Today</div>
+          <div class="funnel">
+
+            <div class="frow">
+              <div class="fl">App Installs</div>
+              <div class="fb-track"><div class="fb-fill" style="width:100%"></div></div>
+              <div class="fp">100%</div>
+            </div>
+
+            <div class="fdrop">
+              <div></div>
+              <div class="fdrop-label">Drop — No Trust Signal</div>
+              <div class="fdrop-delta">−42pp</div>
+            </div>
+
+            <div class="frow">
+              <div class="fl">First Booking</div>
+              <div class="fb-track"><div class="fb-fill" style="width:58%"></div></div>
+              <div class="fp">58%</div>
+            </div>
+
+            <div class="fdrop">
+              <div></div>
+              <div class="fdrop-label">Drop — No Recurring Nudge</div>
+              <div class="fdrop-delta">−36pp</div>
+            </div>
+
+            <div class="frow">
+              <div class="fl">Booking #2</div>
+              <div class="fb-track"><div class="fb-fill" style="width:22%"></div></div>
+              <div class="fp">22%</div>
+            </div>
+
+            <div class="fdrop">
+              <div></div>
+              <div class="fdrop-label">Drop — No Subscription Offer</div>
+              <div class="fdrop-delta">−16pp</div>
+            </div>
+
+            <div class="frow">
+              <div class="fl">Subscription</div>
+              <div class="fb-track"><div class="fb-fill" style="width:6%"></div></div>
+              <div class="fp">6%</div>
+            </div>
+
+          </div>
+          <div class="fchart-foot">* Funnel rates inferred from category benchmarks (Airship 2024, RevenueCat India 2025, Pronto operator data). Actual NYNII baseline requires internal analytics access.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s2-bot">
+      <span class="bot-note">Sources: Redseer FY2025 · TechCrunch Mar 2026 · Google Play · Airship Q2 2024</span>
+      <span class="bot-note">02 / 06</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SLIDE 3 — CURRENT GAP + OPPORTUNITY
+══════════════════════════════════ -->
+<section class="slide" id="s3">
+  <div class="s3-wrap">
+    <div class="s3-top">
+      <div class="s3-logo">NYNII</div>
+      <div class="s3-meta">03 / 06 · Product Gap &amp; Opportunity</div>
+    </div>
+
+    <div class="s3-body">
+      <div class="s3-hed">
+        <div class="s3-kk">Where NYNII Loses / Wins Right Now</div>
+        <div class="s3-h1">SUBSCRIPTION SUITE<br>LAUNCHED. FUNNEL MISSING.</div>
+      </div>
+
+      <div class="s3-cols">
+        <div class="s3-col lft">
+          <div class="s3-ch"><div class="s3-ch-dot"></div>What Exists Today</div>
+          <ul class="ck-list">
+            <li class="ck-item"><div class="ck-mk">✓</div><span>Subscription Suite shipped May 2026</span></li>
+            <li class="ck-item"><div class="ck-mk">✓</div><span>Booking flow: select service → date → confirm</span></li>
+            <li class="ck-item"><div class="ck-mk">✓</div><span>Worker verification stated on platform</span></li>
+            <li class="ck-item"><div class="ck-mk">✓</div><span>Transparent pricing from ₹49 minimum</span></li>
+            <li class="ck-item"><div class="ck-mk">✓</div><span>Android app actively maintained (May 2026)</span></li>
+          </ul>
+        </div>
+
+        <div class="s3-chasm">
+          <div class="s3-chasm-lbl">The Gap</div>
+        </div>
+
+        <div class="s3-col rgt">
+          <div class="s3-ch"><div class="s3-ch-dot red"></div>What's Missing</div>
+          <ul class="xk-list">
+            <li class="xk-item"><div class="xk-mk">✗</div><span>No post-booking subscription nudge or upsell flow</span></li>
+            <li class="xk-item"><div class="xk-mk">✗</div><span>No recurring booking calendar or scheduler</span></li>
+            <li class="xk-item"><div class="xk-mk">✗</div><span>No "save ₹X with a weekly plan" value framing</span></li>
+            <li class="xk-item"><div class="xk-mk">✗</div><span>No preferred worker memory or loyalty lock-in</span></li>
+            <li class="xk-item"><div class="xk-mk">✗</div><span>No post-session review prompt driving social proof</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="s3-opp">
+        <div class="opp-icon">⚡</div>
+        <div class="opp-inner">
+          <div class="opp-lbl">Opportunity Statement</div>
+          <div class="opp-txt">Every user who books twice without a subscription offer is a missed conversion. At Snabbit's ₹200–300 AOV and 20% week-over-week growth pace, NYNII's window to own the recurring domestic relationship in Gurugram is 6–9 months before category lock-in.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s3-bot">
+      <span class="s3-bot-txt">Sources: nynii.com · Google Play · Inc42 · YourStory · TechCrunch</span>
+      <span class="s3-bot-txt">03 / 06</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SLIDE 4 — FEATURE RECOMMENDATION
+══════════════════════════════════ -->
+<section class="slide" id="s4">
+  <div class="s4-wrap">
+    <div class="tbar">
+      <div class="tbar-logo">NYNII</div>
+      <div class="tbar-meta">
+        <span class="slide-name">Feature Recommendation</span>
+        <span class="slide-num">04 / 06</span>
+      </div>
+    </div>
+
+    <div class="s4-body">
+      <div class="s4-badge">
+        ██ NYNII <em>RECURRING</em> ██ &nbsp;— Smart Booking Calendar + Subscription Engine
+      </div>
+
+      <div class="s4-moments">
+        <div class="mc">
+          <div class="mc-hdr">
+            <div class="mc-hdr-top">
+              <div class="mc-num">01</div>
+              <div class="mc-tag">After Booking #1</div>
+            </div>
+            <div class="mc-title">SET YOUR WEEK</div>
+          </div>
+          <div class="mc-body">
+            <div class="mc-desc">Calendar-based recurring scheduler appears after first successful booking. User picks service, preferred days, time window, and optionally saves a preferred worker. One tap to confirm the schedule.</div>
+            <div class="mc-metric">Target: 2× avg. bookings/user/month</div>
+          </div>
+        </div>
+
+        <div class="mc">
+          <div class="mc-hdr">
+            <div class="mc-hdr-top">
+              <div class="mc-num">02</div>
+              <div class="mc-tag">After Booking #2</div>
+            </div>
+            <div class="mc-title">THE NUDGE</div>
+          </div>
+          <div class="mc-body">
+            <div class="mc-desc">One-time contextual modal after booking #2 confirms: "You've booked NYNII 2× this week — unlock a weekly plan and save ₹[X]." Single dismiss. Non-intrusive. Re-nudge only at booking #3 if dismissed.</div>
+            <div class="mc-metric">Target: 15–20% modal-to-subscription CVR</div>
+          </div>
+        </div>
+
+        <div class="mc">
+          <div class="mc-hdr">
+            <div class="mc-hdr-top">
+              <div class="mc-num">03</div>
+              <div class="mc-tag">Active Subscribers</div>
+            </div>
+            <div class="mc-title">PLAN DASHBOARD</div>
+          </div>
+          <div class="mc-body">
+            <div class="mc-desc">In-app subscription hub: active plan card, next scheduled visit, savings meter showing ₹ saved vs one-off pricing, pause/reschedule, and "Add Service" upsell. Lives in main nav bar.</div>
+            <div class="mc-metric">Target: −30% plan churn vs auto-renew only</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4-flow">
+        <div class="ft">The Recurring Conversion Journey</div>
+        <div class="flow">
+          <div class="flow-r1">
+            <div class="fn"><div class="fn-lbl">Booking<br>Complete</div></div>
+            <div class="fa mg">→</div>
+            <div class="fn a"><div class="fn-lbl">Post-Session<br>Review Prompt</div></div>
+            <div class="fa mg">→</div>
+            <div class="fn a"><div class="fn-lbl">Set Your<br>Week Calendar</div></div>
+            <div class="fa mg">→</div>
+            <div class="fn a"><div class="fn-lbl">Booking #2<br>Triggers Nudge</div></div>
+            <div class="fa mg">→</div>
+            <div class="fn s"><div class="fn-lbl">SUBSCRIBE<br>→ Plan Dashboard ✓</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0;padding-top:6px;">
+            <div style="flex:1"></div>
+            <div style="width:22px;flex-shrink:0;"></div>
+            <div style="flex:1"></div>
+            <div style="width:22px;flex-shrink:0;"></div>
+            <div style="flex:1"></div>
+            <div style="width:22px;flex-shrink:0;"></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;">
+              <div style="font-family:var(--f-m);font-size:12px;color:rgba(255,255,255,.25);">↓ skip</div>
+            </div>
+            <div style="width:22px;flex-shrink:0;"></div>
+            <div style="flex:1"></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0;">
+            <div style="flex:3;display:flex;align-items:center;">
+              <div style="flex:1"></div>
+              <div style="width:22px;flex-shrink:0;"></div>
+              <div style="flex:1"></div>
+              <div style="width:22px;flex-shrink:0;"></div>
+              <div style="flex:1"></div>
+              <div style="width:22px;flex-shrink:0;"></div>
+            </div>
+            <div class="fn x" style="flex:1;"><div class="fn-lbl">Dismissed →<br>Re-Nudge @ #3</div></div>
+            <div style="width:22px;flex-shrink:0;"></div>
+            <div style="flex:1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s4-bot">
+      <span class="s4-bot-note">Concept C scored 17/20 in internal evaluation matrix (trust · revenue · feasibility · JD alignment)</span>
+      <span class="s4-bot-note">04 / 06</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SLIDE 5 — WHY IT WORKS + IMPACT
+══════════════════════════════════ -->
+<section class="slide" id="s5">
+  <div class="s5-wrap">
+    <div class="s5-top">
+      <div class="s5-logo">NYNII</div>
+      <div class="s5-meta">05 / 06 · Why It Works + Expected Impact</div>
+    </div>
+
+    <div class="s5-body">
+      <div class="s5-left">
+        <div class="s5-kk">Behavioral Logic</div>
+        <div class="s5-h1">HABITS<br>BEAT<br>DISCOUNTS</div>
+
+        <div class="pcards">
+          <div class="pcard">
+            <div class="pc-num">1</div>
+            <div class="pc-body">
+              <div class="pc-name">Commitment + Consistency</div>
+              <div class="pc-txt">Users who schedule ahead cancel less. A set calendar creates obligation that spontaneous bookers never feel.</div>
+            </div>
+          </div>
+          <div class="pcard">
+            <div class="pc-num">2</div>
+            <div class="pc-body">
+              <div class="pc-name">Loss Aversion</div>
+              <div class="pc-txt">"Save ₹X with a plan" outperforms feature lists. Framing subscription as money left on the table converts harder than benefit enumeration.</div>
+            </div>
+          </div>
+          <div class="pcard">
+            <div class="pc-num">3</div>
+            <div class="pc-body">
+              <div class="pc-name">Familiarity Loop</div>
+              <div class="pc-txt">Preferred worker memory creates relationship lock-in. Knowing your cleaner by name makes switching apps psychologically costly.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s5-right">
+        <div class="mtable">
+          <div class="mth">
+            <div class="mth-cell">Metric</div>
+            <div class="mth-cell">Current (Est.)</div>
+            <div class="mth-cell">With Recurring</div>
+            <div class="mth-cell">Delta</div>
+          </div>
+          <div class="mtr">
+            <div class="mtd mn">Avg. bookings / user / month</div>
+            <div class="mtd">~1.2×</div>
+            <div class="mtd">~2.4×</div>
+            <div class="mtd dl">+100%</div>
+          </div>
+          <div class="mtr">
+            <div class="mtd mn">Subscription conversion rate</div>
+            <div class="mtd">~3%</div>
+            <div class="mtd">~18%</div>
+            <div class="mtd dl">+15pp</div>
+          </div>
+          <div class="mtr">
+            <div class="mtd mn">Monthly GMV per active user</div>
+            <div class="mtd">~₹180</div>
+            <div class="mtd">~₹560</div>
+            <div class="mtd dl">+211%</div>
+          </div>
+          <div class="mtr">
+            <div class="mtd mn">Day-30 app retention</div>
+            <div class="mtd">~18%</div>
+            <div class="mtd">~35%</div>
+            <div class="mtd dl">+17pp</div>
+          </div>
+        </div>
+
+        <div class="matrix-box">
+          <div class="mx-title">Feature Positioning Matrix — Effort vs. Revenue Impact</div>
+          <div class="mx-wrap">
+            <div class="mx-y">Effort to Build ↑</div>
+            <div class="mx-inner">
+              <div class="mx-grid">
+                <!-- Q top-left: high effort, low revenue -->
+                <div class="mx-q">
+                  <div class="mx-ql">New Service<br>Category</div>
+                  <div class="mx-dot sm" style="left:50%;top:50%;"></div>
+                  <div class="mx-dl sm" style="left:58%;top:38%;">New Category</div>
+                </div>
+                <!-- Q top-right: high effort, high revenue = WINNER -->
+                <div class="mx-q">
+                  <div class="mx-dot hero" style="left:65%;top:40%;"></div>
+                  <div class="mx-dl hero" style="left:72%;top:28%;">NYNII Recurring</div>
+                </div>
+                <!-- Q bottom-left: low effort, low revenue -->
+                <div class="mx-q">
+                  <div class="mx-dot sm" style="left:40%;top:55%;"></div>
+                  <div class="mx-dl sm" style="left:48%;top:66%;">Push Notifs</div>
+                </div>
+                <!-- Q bottom-right: low effort, high revenue -->
+                <div class="mx-q">
+                  <div class="mx-dot sm" style="left:55%;top:60%;"></div>
+                  <div class="mx-dl sm" style="left:62%;top:72%;">Trust Cards</div>
+                </div>
+              </div>
+              <div class="mx-x">
+                <span>Low Revenue</span>
+                <span>High Revenue</span>
+              </div>
+              <div class="mx-xt">Revenue Impact →</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-family:var(--f-m);font-size:8px;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,.2);line-height:1.6;border-top:1px solid rgba(255,255,255,.08);padding-top:10px;">
+          * Projections modeled on category benchmarks: Airship onboarding data, RevenueCat India subscription norms, Pronto booking frequency signals. Actual baselines require NYNII internal analytics access post-onboarding.
+        </div>
+      </div>
+    </div>
+
+    <div class="s5-bot">
+      <span class="s5-bot-note">Sources: Airship 2024 · RevenueCat State of Subscriptions 2025 · Pronto booking signal (YourStory)</span>
+      <span class="s5-bot-note">05 / 06</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SLIDE 6 — CTA + CONTACT
+══════════════════════════════════ -->
+<section class="slide" id="s6">
+  <div class="s6-bg">NYNII</div>
+  <div class="s6-wrap">
+    <div class="tbar">
+      <div class="tbar-logo">NYNII</div>
+      <div class="tbar-meta">
+        <span class="slide-name">Let's Build Together</span>
+        <span class="slide-num">06 / 06</span>
+      </div>
+    </div>
+
+    <div class="s6-body">
+      <div class="s6-left">
+        <div class="s6-kk">Call To Action</div>
+        <div class="s6-h1">LET'S BUILD THE<br><em>RECURRING</em><br>LOOP TOGETHER</div>
+
+        <p class="s6-body-txt">I'm actively seeking a Product Internship and have applied to your open role. If this strategic deck resonates with your product team's priorities, I'd be grateful for the opportunity to contribute my product thinking, user journey analysis, and data-driven funnel skills to NYNII.</p>
+
+        <div class="s6-skills">
+          <span class="s6-sk">User Journey Mapping</span>
+          <span class="s6-sk">Funnel Analysis</span>
+          <span class="s6-sk">Product Storytelling</span>
+          <span class="s6-sk">Data-Driven GTM</span>
+          <span class="s6-sk">Feature Positioning</span>
+          <span class="s6-sk">Competitive Research</span>
+        </div>
+
+        <div class="s6-applied">
+          <div class="applied-dot"></div>
+          <div class="applied-txt"><strong>Application submitted</strong> · Product Internship · NYNII · Gurugram · SSCBS, DU</div>
+        </div>
+      </div>
+
+      <div class="s6-right">
+        <div class="ccard">
+          <div class="ccard-hdr">
+            <span class="ccard-hdr-lbl">Applicant Profile</span>
+            <span class="ccard-status"><span class="st-dot"></span> Available Now</span>
+          </div>
+          <div class="ccard-body">
+            <div class="ccard-name">KUNJ HARJAI</div>
+            <div class="ccard-role">BMS Student · Product &amp; Strategy · SSCBS Delhi University</div>
+            <div class="ccard-div"></div>
+            <div class="cdet">
+              <span class="cdet-lbl">Email</span>
+              <span class="cdet-val">kunj.24141@sscbs.du.ac.in</span>
+            </div>
+            <div class="cdet">
+              <span class="cdet-lbl">LinkedIn</span>
+              <span class="cdet-val">/in/kunjharjai</span>
+            </div>
+            <div class="cdet">
+              <span class="cdet-lbl">College</span>
+              <span class="cdet-val">SSCBS, Delhi University</span>
+            </div>
+            <div class="cdet">
+              <span class="cdet-lbl">Batch</span>
+              <span class="cdet-val">2027</span>
+            </div>
+            <div class="cdet">
+              <span class="cdet-lbl">Status</span>
+              <span class="cdet-val">Pre-Final Year</span>
+            </div>
+          </div>
+          <div class="ccard-footer">Product Internship · NYNII · Applied May 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s6-bot">
+      <span class="s6-bot-lft">© 2026 Strategic Deck · Kunj Harjai · For NYNII Product Team</span>
+      <div class="s6-bot-rgt">
+        <a href="#s1">Back to Top</a>
+        <a href="mailto:kunj.24141@sscbs.du.ac.in">Email Kunj</a>
+        <a href="https://linkedin.com/in/kunjharjai" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ─── PROGRESS + NAV ───────────────────────────
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.snd');
+const progress = document.getElementById('progress');
+const navLabel = document.querySelector('.snav-label');
+let current = 0;
+
+function updateNav(idx) {
+  dots.forEach((d,i) => d.classList.toggle('on', i === idx));
+  navLabel.textContent = String(idx+1).padStart(2,'0') + ' / 06';
+  const pct = ((idx + 1) / slides.length) * 100;
+  progress.style.width = pct + '%';
+  current = idx;
+  // Switch nav dot color for dark slides
+  const dark = [0, 2, 4]; // s1, s3, s5 have dark bg
+  document.querySelectorAll('.snd').forEach(d => {
+    d.style.borderColor = dark.includes(idx) ? 'rgba(255,255,255,0.4)' : '';
+  });
+  document.querySelector('.snav-label').style.color = dark.includes(idx) ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.2)';
+}
+
+// Intersection Observer for scroll detection
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio > 0.5) {
+      const idx = Array.from(slides).indexOf(e.target);
+      updateNav(idx);
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(s => obs.observe(s));
+
+// Dot click
+dots.forEach((d,i) => {
+  d.addEventListener('click', e => {
+    e.preventDefault();
+    slides[i].scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    const next = Math.min(current + 1, slides.length - 1);
+    slides[next].scrollIntoView({ behavior: 'smooth' });
+  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    const prev = Math.max(current - 1, 0);
+    slides[prev].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+// ─── FUNNEL BAR ANIMATION ON SCROLL ──────────
+const funnelObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.fb-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => { bar.style.width = w; }, 100);
+      });
+      funnelObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const fc = document.querySelector('.fchart-wrap');
+if (fc) funnelObs.observe(fc);
+
+// Init
+updateNav(0);
+</script>
+</body>
+</html>
